@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ru" class="dark">
+<head>
+    <meta charset="UTF-8" />
+    <title>Blackmess | Next Gen</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <style>
+        body { font-family: sans-serif; background-color: #020617; color: #f8fafc; margin: 0; height: 100vh; overflow: hidden; }
+        .glass { background: rgba(15, 23, 42, 0.7); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.05); }
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 10px; }
+        .active-tab { color: #8b5cf6; border-bottom: 2px solid #8b5cf6; }
+    </style>
+</head>
+<body class="flex">
+    <aside class="w-80 border-r border-slate-800 flex flex-col bg-slate-900/50 backdrop-blur-xl">
+        <div class="p-6 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8 bg-violet-600 rounded-lg flex items-center justify-center shadow-lg shadow-violet-600/20">
+                    <i class="fa-solid fa-bolt text-white text-sm"></i>
+                </div>
+                <span class="font-bold text-xl tracking-tight">Blackmess</span>
+            </div>
+        </div>
+        <nav class="flex px-6 border-b border-slate-800">
+            <button onclick="switchTab('chats')" id="tab-chats" class="flex-1 py-3 text-sm font-medium active-tab">Чаты</button>
+            <button onclick="switchTab('feed')" id="tab-feed" class="flex-1 py-3 text-sm font-medium text-slate-400">Лента</button>
+            <button onclick="switchTab('search')" id="tab-search" class="flex-1 py-3 text-sm font-medium text-slate-400">Поиск</button>
+        </nav>
+        <div class="flex-1 overflow-y-auto custom-scrollbar">
+            <div id="sidebar-content-chats" class="p-4">
+                <div id="chat-list" class="space-y-1"></div>
+            </div>
+            <div id="sidebar-content-feed" class="hidden p-4">
+                <div id="feed-list" class="space-y-4"></div>
+            </div>
+            <div id="sidebar-content-search" class="hidden p-4">
+                <div id="search-results" class="space-y-2"></div>
+            </div>
+        </div>
+    </aside>
+    <main class="flex-1 flex flex-col bg-slate-950">
+        <header class="h-20 border-b border-slate-800 flex items-center justify-between px-8 bg-slate-900/30 backdrop-blur-md">
+            <div class="flex items-center gap-4">
+                <h2 class="font-semibold text-slate-100" id="active-chat-name">Выберите чат</h2>
+            </div>
+        </header>
+        <div id="messages" class="flex-1 overflow-y-auto p-8 space-y-6 custom-scrollbar">
+            <div class="m-auto text-center text-slate-500">Выберите чат для начала общения</div>
+        </div>
+        <footer class="p-6">
+            <div class="max-w-4xl mx-auto flex gap-2">
+                <input type="text" id="message-input" placeholder="Напишите сообщение..." class="flex-1 bg-slate-900 border border-slate-800 rounded-xl py-3 px-4 text-sm focus:outline-none focus:border-violet-500">
+                <button id="btn-send" class="bg-violet-600 hover:bg-violet-700 text-white px-6 rounded-xl transition-all">
+                    <i class="fa-solid fa-paper-plane"></i>
+                </button>
+            </div>
+        </footer>
+    </main>
+    <script src="js/config.js"></script>
+    <script src="js/utils.js"></script>
+    <script>
+        window.switchTab = function(tabId) {
+            ['chats', 'feed', 'search'].forEach(t => {
+                const tabBtn = document.getElementById('tab-' + t);
+                const content = document.getElementById('sidebar-content-' + t);
+                if (tabBtn) tabBtn.classList.toggle('active-tab', t === tabId);
+                if (content) content.classList.toggle('hidden', t !== tabId);
+            });
+        };
+    </script>
+</body>
+</html>

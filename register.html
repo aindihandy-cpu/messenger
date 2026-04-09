@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Blackmess - Регистрация</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="css/main.css" />
+    <style>
+      .wt-profile-avatar { width:100px;height:100px;border-radius:50%;background:var(--wt-bg-input);margin:0 auto 20px;display:flex;align-items:center;justify-content:center;font-size:40px;color:var(--wt-text-muted);border:3px solid var(--wt-border); }
+      .wt-profile-avatar img { width:100%;height:100%;object-fit:cover;border-radius:50%; }
+      .reg-avatar-wrap { text-align:center;margin-bottom:16px; }
+      .reg-avatar-input { position:absolute;width:0;height:0;opacity:0; }
+      .reg-avatar-label { display:inline-block;margin-top:8px;font-size:13px;color:var(--wt-accent);cursor:pointer; }
+      .wt-checkbox { display:flex;align-items:center;gap:10px;margin-bottom:20px;cursor:pointer; }
+      .wt-checkbox input { width:20px;height:20px;accent-color:var(--wt-accent); }
+      .wt-checkbox span { font-size:14px;color:var(--wt-text-muted); }
+    </style>
+  </head>
+  <body>
+    <div class="wt-flow">
+      <div class="wt-screen active" id="step-email" style="display:flex;flex:1;flex-direction:column;padding:16px 24px 24px;">
+        <div class="wt-screen-header"><a href="login.html" class="wt-back" style="display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;border:1px solid var(--wt-border);color:var(--wt-text);text-decoration:none;">&larr;</a></div>
+        <h2 class="wt-title">Создать аккаунт</h2>
+        <div class="wt-logo"><img src="logo.svg" alt="Blackmess" /></div>
+        <div class="wt-input-wrap"><input type="email" class="wt-input" id="reg-email" placeholder="Email" /></div>
+        <div class="wt-checkbox"><input type="checkbox" id="reg-remember" /><span>Запомнить меня</span></div>
+        <button type="button" class="wt-btn-primary" id="btn-next">Продолжить</button>
+        <div class="wt-footer">Уже есть аккаунт? <a class="wt-link" href="login.html">Войти</a></div>
+      </div>
+      <div class="wt-screen" id="step-profile" style="display:none;flex:1;flex-direction:column;padding:16px 24px 24px;">
+        <div class="wt-screen-header"><button type="button" class="wt-back" id="back-email" style="width:40px;height:40px;border-radius:50%;border:1px solid var(--wt-border);background:transparent;color:var(--wt-text);cursor:pointer;">&larr;</button></div>
+        <h2 class="wt-title">Профиль и пароль</h2>
+        <div class="reg-avatar-wrap">
+          <div class="wt-profile-avatar" id="reg-avatar-preview">?</div>
+          <input type="file" id="reg-avatar-input" accept="image/*" class="reg-avatar-input" />
+          <label for="reg-avatar-input" class="reg-avatar-label">Фото профиля</label>
+        </div>
+        <div class="wt-input-wrap"><input type="text" class="wt-input" id="reg-name" placeholder="Имя" /></div>
+        <div class="wt-input-wrap"><input type="text" class="wt-input" id="reg-login" placeholder="@username (тег)" /></div>
+        <div class="wt-input-wrap"><input type="password" class="wt-input" id="reg-password" placeholder="Пароль" /></div>
+        <div class="wt-input-wrap"><input type="password" class="wt-input" id="reg-password-confirm" placeholder="Повторите пароль" /></div>
+        <button type="button" class="wt-btn-primary" id="btn-register-submit">Зарегистрироваться</button>
+      </div>
+    </div>
+    <div id="toast-container" class="toast-container"></div>
+    <script src="js/config.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/auth-register.js"></script>
+  </body>
+</html>

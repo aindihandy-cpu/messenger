@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Blackmess — Вход</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/main.css" />
+  </head>
+  <body>
+    <div class="wt-flow">
+      <div class="wt-screen active" style="display:flex;flex:1;flex-direction:column;padding:16px 24px 24px;">
+        <div class="wt-screen-header"><a href="onboarding.html" class="wt-back" style="display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;border:1px solid var(--wt-border);color:var(--wt-text);text-decoration:none;">&#8592;</a><span></span></div>
+        <h2 class="wt-title">Добро пожаловать</h2>
+        <div class="wt-illustration"><img src="cloude.svg" alt="" class="wt-illustration-img"></div>
+        <button type="button" class="wt-social-full" disabled><span>f</span> Войти через Facebook</button>
+        <button type="button" class="wt-social-full" disabled><span>G</span> Войти через Google</button>
+        <button type="button" class="wt-social-full" disabled><span></span> Войти через Apple</button>
+        <div class="wt-divider"><span>или</span></div>
+        <button type="button" class="wt-btn-primary" id="btn-signin-password">Войти с паролем</button>
+        <div class="wt-footer">Нет аккаунта? <a class="wt-link" href="register.html">Регистрация</a></div>
+      </div>
+      <div class="wt-screen" id="screen-password" style="display:none;flex:1;flex-direction:column;padding:16px 24px 24px;">
+        <div class="wt-screen-header"><button type="button" class="wt-back" id="back-to-options" style="width:40px;height:40px;border-radius:50%;border:1px solid var(--wt-border);background:transparent;color:var(--wt-text);cursor:pointer;font-size:18px;">&#8592;</button><span></span></div>
+        <h2 class="wt-title">Введите пароль</h2>
+        <div class="wt-input-wrap"><input type="email" class="wt-input" id="login-email" placeholder="Email" readonly /></div>
+        <div class="wt-input-wrap"><input type="password" class="wt-input" id="login-password" placeholder="Пароль" /></div>
+        <button type="button" class="wt-btn-primary" id="btn-login-submit">Войти в аккаунт</button>
+        <small id="auth-status" style="display:block;text-align:center;color:var(--wt-text-muted);margin-top:8px;"></small>
+      </div>
+    </div>
+    <div id="toast-container" class="toast-container"></div>
+    <script src="js/config.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/auth-login.js"></script>
+  </body>
+</html>
