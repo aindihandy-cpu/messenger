@@ -2,64 +2,717 @@
 <html lang="ru" class="dark">
 <head>
     <meta charset="UTF-8" />
-    <title>Blackmess | Next Gen</title>
+    <title>Blackmess | Next Gen Messenger</title>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <link rel="stylesheet" href="css/main.css" />
     <style>
-        body { font-family: sans-serif; background-color: #020617; color: #f8fafc; margin: 0; height: 100vh; overflow: hidden; }
-        .glass { background: rgba(15, 23, 42, 0.7); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.05); }
-        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
-        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
-        .custom-scrollbar::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 10px; }
-        .active-tab { color: #8b5cf6; border-bottom: 2px solid #8b5cf6; }
+        /* Стили для основного интерфейса мессенджера */
+        .messenger-layout {
+            display: flex;
+            width: 100%;
+            height: 100vh;
+            overflow: hidden;
+        }
+        
+        /* Боковая панель */
+        .sidebar {
+            width: 380px;
+            min-width: 380px;
+            border-right: 1px solid var(--border-subtle);
+            display: flex;
+            flex-direction: column;
+            background: var(--bg-sidebar);
+            backdrop-filter: blur(20px);
+            position: relative;
+            z-index: 10;
+        }
+        
+        .sidebar-header {
+            padding: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+        
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .brand-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            background: var(--wt-accent-gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 16px rgba(139, 92, 246, 0.3);
+        }
+        
+        .brand-icon i {
+            font-size: 18px;
+            color: #fff;
+        }
+        
+        .brand-name {
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            background: linear-gradient(135deg, #f8fafc 0%, #cbd5e1 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        /* Навигация */
+        .nav-tabs {
+            display: flex;
+            padding: 0 24px;
+            border-bottom: 1px solid var(--border-subtle);
+            gap: 8px;
+        }
+        
+        .nav-tab {
+            flex: 1;
+            padding: 14px 12px;
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            font-size: 14px;
+            font-weight: 500;
+            font-family: inherit;
+            cursor: pointer;
+            transition: all var(--transition-base);
+            position: relative;
+            border-radius: 0;
+        }
+        
+        .nav-tab::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 2px;
+            background: var(--wt-accent-gradient);
+            transition: width var(--transition-base);
+            border-radius: 2px 2px 0 0;
+        }
+        
+        .nav-tab:hover {
+            color: var(--text-primary);
+        }
+        
+        .nav-tab.active {
+            color: var(--wt-accent);
+        }
+        
+        .nav-tab.active::after {
+            width: 80%;
+        }
+        
+        /* Контент боковой панели */
+        .sidebar-content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 16px;
+        }
+        
+        .sidebar-content::-webkit-scrollbar {
+            width: 6px;
+        }
+        
+        .sidebar-content::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        
+        .sidebar-content::-webkit-scrollbar-thumb {
+            background: rgba(139, 92, 246, 0.3);
+            border-radius: 10px;
+        }
+        
+        /* Элементы чата */
+        .chat-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 16px;
+            border-radius: var(--wt-radius-btn);
+            cursor: pointer;
+            transition: all var(--transition-base);
+            margin-bottom: 8px;
+            border: 1px solid transparent;
+        }
+        
+        .chat-item:hover {
+            background: var(--bg-sidebar-hover);
+            border-color: rgba(139, 92, 246, 0.2);
+        }
+        
+        .chat-item.active {
+            background: rgba(139, 92, 246, 0.1);
+            border-color: var(--wt-accent);
+        }
+        
+        .chat-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: var(--wt-bg-input);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: var(--text-muted);
+            flex-shrink: 0;
+            border: 2px solid var(--border-subtle);
+            overflow: hidden;
+        }
+        
+        .chat-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .chat-info {
+            flex: 1;
+            min-width: 0;
+        }
+        
+        .chat-name {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 4px;
+        }
+        
+        .chat-last-message {
+            font-size: 13px;
+            color: var(--text-muted);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        .chat-meta {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 4px;
+            flex-shrink: 0;
+        }
+        
+        .chat-time {
+            font-size: 12px;
+            color: var(--text-dim);
+        }
+        
+        .chat-badge {
+            min-width: 20px;
+            height: 20px;
+            border-radius: 10px;
+            background: var(--wt-accent-gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            font-weight: 600;
+            color: #fff;
+            padding: 0 6px;
+        }
+        
+        /* Основная область */
+        .main-area {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background: var(--bg-main);
+            position: relative;
+        }
+        
+        .main-area::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                radial-gradient(ellipse at 80% 20%, rgba(139, 92, 246, 0.03) 0%, transparent 50%),
+                radial-gradient(ellipse at 20% 80%, rgba(99, 102, 241, 0.03) 0%, transparent 50%);
+            pointer-events: none;
+        }
+        
+        /* Заголовок чата */
+        .chat-header {
+            height: 80px;
+            border-bottom: 1px solid var(--border-subtle);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 32px;
+            background: rgba(15, 23, 42, 0.5);
+            backdrop-filter: blur(20px);
+            position: relative;
+            z-index: 5;
+        }
+        
+        .chat-header-info {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        
+        .chat-header-avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--wt-bg-input);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            color: var(--text-muted);
+            border: 2px solid var(--border-subtle);
+            overflow: hidden;
+        }
+        
+        .chat-header-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .chat-header-details h2 {
+            font-size: 17px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 0 0 4px 0;
+        }
+        
+        .chat-header-status {
+            font-size: 13px;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #22c55e;
+            box-shadow: 0 0 8px rgba(34, 197, 94, 0.4);
+        }
+        
+        .status-dot.offline {
+            background: var(--text-dim);
+            box-shadow: none;
+        }
+        
+        .chat-header-actions {
+            display: flex;
+            gap: 12px;
+        }
+        
+        .header-action-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 1px solid var(--border-subtle);
+            background: var(--wt-bg-input);
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all var(--transition-base);
+        }
+        
+        .header-action-btn:hover {
+            background: var(--wt-bg-card);
+            border-color: var(--wt-accent);
+            color: var(--wt-accent);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* Область сообщений */
+        .messages-container {
+            flex: 1;
+            overflow-y: auto;
+            padding: 32px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .messages-container::-webkit-scrollbar {
+            width: 6px;
+        }
+        
+        .messages-container::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        
+        .messages-container::-webkit-scrollbar-thumb {
+            background: rgba(139, 92, 246, 0.3);
+            border-radius: 10px;
+        }
+        
+        .empty-state {
+            margin: auto;
+            text-align: center;
+            color: var(--text-dim);
+            max-width: 400px;
+        }
+        
+        .empty-state-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 24px;
+            border-radius: 50%;
+            background: var(--wt-accent-soft);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            color: var(--wt-accent);
+        }
+        
+        .empty-state h3 {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 0 0 8px 0;
+        }
+        
+        .empty-state p {
+            font-size: 14px;
+            line-height: 1.6;
+        }
+        
+        /* Пузыри сообщений */
+        .message {
+            display: flex;
+            gap: 12px;
+            max-width: 70%;
+            animation: messageFadeIn 0.3s ease-out;
+        }
+        
+        @keyframes messageFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .message.incoming {
+            align-self: flex-start;
+        }
+        
+        .message.outgoing {
+            align-self: flex-end;
+            flex-direction: row-reverse;
+        }
+        
+        .message-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: var(--wt-bg-input);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            color: var(--text-muted);
+            flex-shrink: 0;
+            border: 2px solid var(--border-subtle);
+            overflow: hidden;
+        }
+        
+        .message-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .message-bubble {
+            padding: 14px 18px;
+            border-radius: 20px;
+            font-size: 14px;
+            line-height: 1.5;
+            position: relative;
+            box-shadow: var(--shadow-card);
+        }
+        
+        .message.incoming .message-bubble {
+            background: var(--bubble-in);
+            color: var(--text-primary);
+            border-bottom-left-radius: 6px;
+            border: 1px solid var(--border-subtle);
+        }
+        
+        .message.outgoing .message-bubble {
+            background: var(--wt-accent-gradient);
+            color: var(--bubble-out-text);
+            border-bottom-right-radius: 6px;
+        }
+        
+        .message-time {
+            font-size: 11px;
+            color: var(--text-dim);
+            margin-top: 6px;
+            display: block;
+        }
+        
+        .message.outgoing .message-time {
+            color: rgba(255, 255, 255, 0.7);
+            text-align: right;
+        }
+        
+        /* Область ввода */
+        .input-area {
+            padding: 24px 32px;
+            background: rgba(15, 23, 42, 0.5);
+            backdrop-filter: blur(20px);
+            border-top: 1px solid var(--border-subtle);
+            position: relative;
+            z-index: 5;
+        }
+        
+        .input-wrapper {
+            max-width: 800px;
+            margin: 0 auto;
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+        
+        .input-actions {
+            display: flex;
+            gap: 8px;
+        }
+        
+        .input-action-btn {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            border: 1px solid var(--border-subtle);
+            background: var(--wt-bg-input);
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all var(--transition-base);
+        }
+        
+        .input-action-btn:hover {
+            background: var(--wt-bg-card);
+            border-color: var(--wt-accent);
+            color: var(--wt-accent);
+            transform: translateY(-2px);
+        }
+        
+        .message-input {
+            flex: 1;
+            padding: 14px 20px;
+            border-radius: 24px;
+            border: 1px solid var(--border-subtle);
+            background: var(--wt-bg-input);
+            color: var(--text-primary);
+            font-size: 14px;
+            font-family: inherit;
+            transition: all var(--transition-base);
+            box-shadow: var(--shadow-inner);
+        }
+        
+        .message-input::placeholder {
+            color: var(--text-dim);
+        }
+        
+        .message-input:focus {
+            outline: none;
+            border-color: var(--wt-accent);
+            background: rgba(30, 41, 59, 0.8);
+            box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.15), var(--shadow-inner);
+        }
+        
+        .send-btn {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            border: none;
+            background: var(--wt-accent-gradient);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all var(--transition-base);
+            box-shadow: 0 4px 16px rgba(139, 92, 246, 0.3);
+        }
+        
+        .send-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(139, 92, 246, 0.4);
+        }
+        
+        .send-btn:active {
+            transform: scale(0.95);
+        }
+        
+        /* Адаптивность */
+        @media (max-width: 1024px) {
+            .sidebar {
+                width: 340px;
+                min-width: 340px;
+            }
+            
+            .messages-container {
+                padding: 24px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .messenger-layout {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+                min-width: 100%;
+                height: 45vh;
+                border-right: none;
+                border-bottom: 1px solid var(--border-subtle);
+            }
+            
+            .main-area {
+                height: 55vh;
+            }
+            
+            .chat-header {
+                padding: 0 20px;
+            }
+            
+            .messages-container {
+                padding: 20px;
+            }
+            
+            .input-area {
+                padding: 16px 20px;
+            }
+        }
     </style>
 </head>
-<body class="flex">
-    <aside class="w-80 border-r border-slate-800 flex flex-col bg-slate-900/50 backdrop-blur-xl">
-        <div class="p-6 flex items-center justify-between">
-            <div class="flex items-center gap-3">
-                <div class="w-8 h-8 bg-violet-600 rounded-lg flex items-center justify-center shadow-lg shadow-violet-600/20">
-                    <i class="fa-solid fa-bolt text-white text-sm"></i>
+<body>
+    <div class="messenger-layout">
+        <!-- Боковая панель -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="brand">
+                    <div class="brand-icon">
+                        <i class="fa-solid fa-bolt"></i>
+                    </div>
+                    <span class="brand-name">Blackmess</span>
                 </div>
-                <span class="font-bold text-xl tracking-tight">Blackmess</span>
             </div>
-        </div>
-        <nav class="flex px-6 border-b border-slate-800">
-            <button onclick="switchTab('chats')" id="tab-chats" class="flex-1 py-3 text-sm font-medium active-tab">Чаты</button>
-            <button onclick="switchTab('feed')" id="tab-feed" class="flex-1 py-3 text-sm font-medium text-slate-400">Лента</button>
-            <button onclick="switchTab('search')" id="tab-search" class="flex-1 py-3 text-sm font-medium text-slate-400">Поиск</button>
-        </nav>
-        <div class="flex-1 overflow-y-auto custom-scrollbar">
-            <div id="sidebar-content-chats" class="p-4">
-                <div id="chat-list" class="space-y-1"></div>
+            
+            <nav class="nav-tabs">
+                <button onclick="switchTab('chats')" id="tab-chats" class="nav-tab active">Чаты</button>
+                <button onclick="switchTab('feed')" id="tab-feed" class="nav-tab">Лента</button>
+                <button onclick="switchTab('search')" id="tab-search" class="nav-tab">Поиск</button>
+            </nav>
+            
+            <div class="sidebar-content">
+                <div id="sidebar-content-chats">
+                    <div id="chat-list"></div>
+                </div>
+                <div id="sidebar-content-feed" style="display: none;">
+                    <div id="feed-list"></div>
+                </div>
+                <div id="sidebar-content-search" style="display: none;">
+                    <div id="search-results"></div>
+                </div>
             </div>
-            <div id="sidebar-content-feed" class="hidden p-4">
-                <div id="feed-list" class="space-y-4"></div>
+        </aside>
+        
+        <!-- Основная область -->
+        <main class="main-area">
+            <header class="chat-header">
+                <div class="chat-header-info">
+                    <div class="chat-header-avatar" id="header-avatar">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+                    <div class="chat-header-details">
+                        <h2 id="active-chat-name">Выберите чат</h2>
+                        <div class="chat-header-status">
+                            <span class="status-dot offline"></span>
+                            <span id="active-chat-status">Оффлайн</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="chat-header-actions">
+                    <button class="header-action-btn" title="Голосовой звонок">
+                        <i class="fa-solid fa-phone"></i>
+                    </button>
+                    <button class="header-action-btn" title="Видеозвонок">
+                        <i class="fa-solid fa-video"></i>
+                    </button>
+                    <button class="header-action-btn" title="Информация">
+                        <i class="fa-solid fa-circle-info"></i>
+                    </button>
+                </div>
+            </header>
+            
+            <div id="messages" class="messages-container">
+                <div class="empty-state">
+                    <div class="empty-state-icon">
+                        <i class="fa-regular fa-comments"></i>
+                    </div>
+                    <h3>Начните общение</h3>
+                    <p>Выберите чат из списка слева или создайте новый, чтобы начать переписку</p>
+                </div>
             </div>
-            <div id="sidebar-content-search" class="hidden p-4">
-                <div id="search-results" class="space-y-2"></div>
-            </div>
-        </div>
-    </aside>
-    <main class="flex-1 flex flex-col bg-slate-950">
-        <header class="h-20 border-b border-slate-800 flex items-center justify-between px-8 bg-slate-900/30 backdrop-blur-md">
-            <div class="flex items-center gap-4">
-                <h2 class="font-semibold text-slate-100" id="active-chat-name">Выберите чат</h2>
-            </div>
-        </header>
-        <div id="messages" class="flex-1 overflow-y-auto p-8 space-y-6 custom-scrollbar">
-            <div class="m-auto text-center text-slate-500">Выберите чат для начала общения</div>
-        </div>
-        <footer class="p-6">
-            <div class="max-w-4xl mx-auto flex gap-2">
-                <input type="text" id="message-input" placeholder="Напишите сообщение..." class="flex-1 bg-slate-900 border border-slate-800 rounded-xl py-3 px-4 text-sm focus:outline-none focus:border-violet-500">
-                <button id="btn-send" class="bg-violet-600 hover:bg-violet-700 text-white px-6 rounded-xl transition-all">
-                    <i class="fa-solid fa-paper-plane"></i>
-                </button>
-            </div>
-        </footer>
-    </main>
+            
+            <footer class="input-area">
+                <div class="input-wrapper">
+                    <div class="input-actions">
+                        <button class="input-action-btn" title="Прикрепить файл">
+                            <i class="fa-solid fa-paperclip"></i>
+                        </button>
+                        <button class="input-action-btn" title="Эмодзи">
+                            <i class="fa-regular fa-face-smile"></i>
+                        </button>
+                    </div>
+                    <input type="text" id="message-input" placeholder="Напишите сообщение..." class="message-input" />
+                    <button id="btn-send" class="send-btn">
+                        <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+                </div>
+            </footer>
+        </main>
+    </div>
+    
+    <div id="toast-container" class="toast-container"></div>
+    
     <script src="js/config.js"></script>
     <script src="js/utils.js"></script>
     <script>
@@ -67,8 +720,12 @@
             ['chats', 'feed', 'search'].forEach(t => {
                 const tabBtn = document.getElementById('tab-' + t);
                 const content = document.getElementById('sidebar-content-' + t);
-                if (tabBtn) tabBtn.classList.toggle('active-tab', t === tabId);
-                if (content) content.classList.toggle('hidden', t !== tabId);
+                if (tabBtn) {
+                    tabBtn.classList.toggle('active', t === tabId);
+                }
+                if (content) {
+                    content.style.display = t === tabId ? 'block' : 'none';
+                }
             });
         };
     </script>
